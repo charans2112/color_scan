@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom — Live Colour Studio</title>
+<style>
+:root{--bg:#0d1110;--panel:#171e1b;--muted:#9aa9a1;--text:#f1f5f2;--line:#2a3730;--accent:#c5f36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#24342b 0,#0d1110 42%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.brand{font-size:19px;font-weight:750;letter-spacing:.08em}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.02;letter-spacing:-.045em;margin:0 0 12px}.intro{color:var(--muted);max-width:620px;margin-bottom:28px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:18px}.panel{background:rgba(23,30,27,.92);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 60px #0003}.panelhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead strong{font-size:14px}.status{font-size:12px;color:var(--muted)}.camera{position:relative;background:#080b09;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}.camera video{width:100%;height:100%;object-fit:cover;display:none}.camera video.on{display:block}.placeholder{text-align:center;color:var(--muted);padding:24px}.placeholder .camicon{font-size:40px;margin-bottom:8px}.target{position:absolute;width:42%;height:58%;border:1px dashed #e8f5d5cc;border-radius:48%;box-shadow:0 0 0 999px #0002;pointer-events:none;display:none}.target.on{display:block}.target:after{content:"PLACE FLOWER HERE";position:absolute;bottom:-29px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.16em;white-space:nowrap;color:#fff;text-shadow:0 1px 5px #000}
+.controls{display:flex;gap:10px;flex-wrap:wrap;padding:16px 18px}.btn{border:0;border-radius:999px;padding:11px 17px;font-weight:700;cursor:pointer;background:var(--accent);color:#182012}.btn.secondary{background:#26332c;color:var(--text);border:1px solid #3b4a40}.btn:disabled{opacity:.4;cursor:not-allowed}.hint{padding:0 19px 17px;color:var(--muted);font-size:12px}
+.result{padding:20px}.swatch{height:190px;border-radius:15px;background:linear-gradient(135deg,#29352e,#1c2520);display:flex;align-items:flex-end;padding:14px;transition:background .2s}.swatch span{background:#0007;border:1px solid #ffffff33;border-radius:999px;padding:5px 10px;font-size:11px;backdrop-filter:blur(8px)}.resultlabel{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.14em;margin:20px 0 6px}.hexrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.hex{font-size:30px;font-weight:800;letter-spacing:-.04em}.copy{border:1px solid var(--line);background:#202a24;color:var(--text);padding:8px 12px;border-radius:9px;cursor:pointer}.rgb{color:var(--muted);font-variant-numeric:tabular-nums}.historypanel{margin-top:18px;padding:18px 20px}.historytop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.historytop strong{font-size:14px}.history{display:flex;gap:10px;flex-wrap:wrap}.chip{width:52px;height:52px;border-radius:12px;border:2px solid #ffffff20;cursor:pointer;position:relative}.empty{color:var(--muted);font-size:13px}.foot{margin-top:22px;color:#819087;font-size:12px;text-align:center}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.top{margin-bottom:26px}.swatch{height:150px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">✳ BLOOM<span>.</span></div><div class="tag">Live colour studio</div></div>
+  <h1>Nature has a<br><span style="color:var(--accent)">colour code.</span></h1>
+  <p class="intro">Point your camera at a flower, bring its petals into the guide, and capture a colour palette from the real world.</p>
+  <section class="layout">
+    <div class="panel">
+      <div class="panelhead"><strong>01 / Camera</strong><span class="status" id="status">Camera not started</span></div>
+      <div class="camera">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="placeholder" id="placeholder"><div class="camicon">◎</div><strong>Your camera view will appear here</strong><div style="font-size:12px;margin-top:5px">Allow camera access when your browser asks.</div></div>
+        <div class="target" id="target"></div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="start">Start camera</button>
+        <button class="btn secondary" id="capture" disabled>Analyse flower</button>
+        <button class="btn secondary" id="stop" disabled>Stop</button>
+      </div>
+      <div class="hint">Tip: use good natural light. Keep the flower inside the oval guide and avoid strong shadows.</div>
+    </div>
+    <div class="panel">
+      <div class="panelhead"><strong>02 / Colour reading</strong><span class="status" id="readstatus">Waiting for a sample</span></div>
+      <div class="result">
+        <div class="swatch" id="swatch"><span>LIVE SAMPLE</span></div>
+        <div class="resultlabel">HEX colour</div>
+        <div class="hexrow"><div class="hex" id="hex">— — — — — —</div><button class="copy" id="copyhex" disabled>Copy</button></div>
+        <div class="resultlabel">RGB values</div>
+        <div class="hexrow"><div class="rgb" id="rgb">R — &nbsp; G — &nbsp; B —</div><button class="copy" id="copyrgb" disabled>Copy</button></div>
+        <div class="resultlabel">How it works</div>
+        <div class="rgb">The app samples pixels inside the guide, favours saturated colours, and finds the most common colour range. Results are approximate and depend on lighting.</div>
+      </div>
+    </div>
+  </section>
+  <section class="panel historypanel">
+    <div class="historytop"><strong>03 / Recent colours</strong><button class="copy" id="clear">Clear history</button></div>
+    <div class="history" id="history"><span class="empty">Your captured colours will appear here.</span></div>
+  </section>
+  <div class="foot">BLOOM COLOUR STUDIO · Processing happens in your browser; no video is uploaded.</div>
+</main>
+<canvas id="canvas" hidden></canvas>
+<script>
+const video=document.getElementById('video'),canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const start=document.getElementById('start'),capture=document.getElementById('capture'),stop=document.getElementById('stop');
+const statusEl=document.getElementById('status'),placeholder=document.getElementById('placeholder'),target=document.getElementById('target');
+let stream=null,history=[];
+function setStatus(t){statusEl.textContent=t}
+start.onclick=async()=>{
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  video.srcObject=stream;await video.play();video.classList.add('on');placeholder.style.display='none';target.classList.add('on');
+  capture.disabled=false;stop.disabled=false;start.disabled=true;setStatus('Camera is live');
+ }catch(e){setStatus('Camera unavailable');alert('Could not access the camera. Allow camera permission in your browser and try again. If you opened this file directly, try running it from localhost.');}
+};
+stop.onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.classList.remove('on');placeholder.style.display='block';target.classList.remove('on');capture.disabled=true;stop.disabled=true;start.disabled=false;setStatus('Camera stopped')};
+function rgbToHex(r,g,b){return '#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase()}
+capture.onclick=()=>{
+ if(!video.videoWidth)return;
+ const w=video.videoWidth,h=video.videoHeight;canvas.width=240;canvas.height=180;
+ // Sample a central oval region, matching the on-screen guide.
+ ctx.drawImage(video,w*.29,h*.20,w*.42,h*.60,0,0,240,180);
+ const data=ctx.getImageData(0,0,240,180).data,bins=new Map();
+ for(let i=0;i<data.length;i+=16){
+  let r=data[i],g=data[i+1],b=data[i+2];
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),sat=max===0?0:(max-min)/max;
+  if(max<35||sat<.16)continue;
+  // Quantise channels to reduce noise from individual pixels.
+  const qr=Math.round(r/24)*24,qg=Math.round(g/24)*24,qb=Math.round(b/24)*24;
+  const key=[Math.min(255,qr),Math.min(255,qg),Math.min(255,qb)].join(',');
+  bins.set(key,(bins.get(key)||0)+1);
+ }
+ let best=null,count=0;for(const [k,v] of bins){if(v>count){best=k;count=v}}
+ if(!best){alert('I could not find a strong flower colour. Try moving closer or improving the lighting.');return}
+ const [r,g,b]=best.split(',').map(Number),hex=rgbToHex(r,g,b);
+ document.getElementById('swatch').style.background=hex;
+ document.getElementById('hex').textContent=hex;
+ document.getElementById('rgb').textContent=`R ${r}   G ${g}   B ${b}`;
+ document.getElementById('readstatus').textContent='Sample captured';
+ document.getElementById('copyhex').disabled=false;document.getElementById('copyrgb').disabled=false;
+ document.getElementById('copyhex').onclick=()=>navigator.clipboard.writeText(hex).then(()=>document.getElementById('copyhex').textContent='Copied!');
+ document.getElementById('copyrgb').onclick=()=>navigator.clipboard.writeText(`rgb(${r}, ${g}, ${b})`).then(()=>document.getElementById('copyrgb').textContent='Copied!');
+ history.unshift(hex);history=history.slice(0,12);renderHistory();
+};
+function renderHistory(){const el=document.getElementById('history');el.innerHTML='';if(!history.length){el.innerHTML='<span class="empty">Your captured colours will appear here.</span>';return}history.forEach(c=>{const d=document.createElement('button');d.className='chip';d.style.background=c;d.title=c;d.setAttribute('aria-label',c);d.onclick=()=>{document.getElementById('swatch').style.background=c;document.getElementById('hex').textContent=c};el.appendChild(d)})}
+document.getElementById('clear').onclick=()=>{history=[];renderHistory()};
+</script>
+</body>
+</html>
