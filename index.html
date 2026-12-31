@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#edf0f4">
 <meta name="description" content="A color sampler for your camera and photos. Capture a color, copy its code and keep your swatches in this browser.">
 <title>Color Sampler · SCR Creations</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%224%22%20fill%3D%22white%22%2F%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M4%200H16Q20%200%2020%204V16Q20%2020%2016%2020H4Q0%2020%200%2016V4Q0%200%204%200Z%20M18.1%202.36H5.56C3.2%202.36%201.51%204.01%201.51%206.3S3.2%2010.18%205.56%2010.18H12.36C13.33%2010.18%2013.78%2010.47%2013.78%2011.02S13.33%2011.86%2012.36%2011.86H4.74L10.95%2017.84H14.91L10.7%2014.23H12.28C14.91%2014.23%2016.54%2012.97%2016.54%2011.02S14.89%207.74%2012.28%207.74H5.56C3.21%207.74%203.21%204.68%205.56%204.68H15.66Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22187%20189%20880%20880%22%3E%3Cstyle%3Epath%7Bfill%3A%23101012%7D%40media(prefers-color-scheme%3Adark)%7Bpath%7Bfill%3A%23fff%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M225.75%20752.9V547.4L545.6%20225H831%20C943%20225%201029%20323%201029%20445%20C1029%20559%20949%20665.8%20846%20665.8H798%20C769%20665.8%20744%20675%20724%20696L567%20856%20C556%20867%20545%20872.9%20524%20872.9%20C488%20872.9%20466.7%20854%20466.7%20826%20C466.7%20809%20472%20796%20486.2%20782.4L690%20577%20C709%20558%20729%20549.4%20756%20549.4H796%20C841%20549.4%20880%20511%20880%20461%20C880%20411%20846%20373.1%20804%20373.1H643%20C614%20373.1%20592%20382.5%20571%20404Z%20M652.7%201033.8H398%20C307%201033.8%20237.3%20951%20237.3%20862%20C237.3%20818%20251%20783%20280%20754L593.5%20440.5%20C609%20425%20628%20417.6%20648%20417.6H798%20C823%20417.6%20836.2%20438%20836.2%20461%20C836.2%20489%20819%20508.1%20794%20508.1H745%20C716%20508.1%20689%20519%20668%20541L450.5%20760.5%20C432%20779%20422.3%20801%20422.3%20826%20C422.3%20883%20463%20914.4%20524%20914.4%20C555%20914.4%20577%20906%20596%20886L748.7%20730.3%20C766%20712%20783%20704.9%20805%20704.9H867%20C892%20704.9%20913%20714%20932%20733L1029%20829.6%20L830.5%201032.6V852.1Z%22%2F%3E%3C%2Fsvg%3E">
 
 <style>
 :root{
@@ -120,6 +120,10 @@ dialog .pill{font-size:.96rem;min-height:44px;padding:0 20px}
 .row{display:flex;gap:16px;margin-top:24px}
 .row svg{margin-top:1px}
 .row p{margin:4px 0 0}
+#rangeTools{margin-top:13px}
+#rangeTools p{font-size:.93rem}
+#clearLimit{margin-left:18px}
+#rangeTools button:disabled{opacity:.55}
 .note{font-size:.89rem;margin-top:22px;padding-top:16px;border-top:1px solid #0001}
 
 #picker,#deck{width:min(580px,calc(100% - 30px))}
@@ -313,7 +317,7 @@ footer{display:grid;grid-template-columns:1fr auto 1fr}
   </section>
   <footer>
     <div class="signature">
-      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 0H16Q20 0 20 4V16Q20 20 16 20H4Q0 20 0 16V4Q0 0 4 0Z M18.1 2.36H5.56C3.2 2.36 1.51 4.01 1.51 6.3S3.2 10.18 5.56 10.18H12.36C13.33 10.18 13.78 10.47 13.78 11.02S13.33 11.86 12.36 11.86H4.74L10.95 17.84H14.91L10.7 14.23H12.28C14.91 14.23 16.54 12.97 16.54 11.02S14.89 7.74 12.28 7.74H5.56C3.21 7.74 3.21 4.68 5.56 4.68H15.66Z"/></svg>
+      <svg viewBox="224 225 806 809" aria-hidden="true" focusable="false"><path d="M225.75 752.9V547.4L545.6 225H831 C943 225 1029 323 1029 445 C1029 559 949 665.8 846 665.8H798 C769 665.8 744 675 724 696L567 856 C556 867 545 872.9 524 872.9 C488 872.9 466.7 854 466.7 826 C466.7 809 472 796 486.2 782.4L690 577 C709 558 729 549.4 756 549.4H796 C841 549.4 880 511 880 461 C880 411 846 373.1 804 373.1H643 C614 373.1 592 382.5 571 404Z M652.7 1033.8H398 C307 1033.8 237.3 951 237.3 862 C237.3 818 251 783 280 754L593.5 440.5 C609 425 628 417.6 648 417.6H798 C823 417.6 836.2 438 836.2 461 C836.2 489 819 508.1 794 508.1H745 C716 508.1 689 519 668 541L450.5 760.5 C432 779 422.3 801 422.3 826 C422.3 883 463 914.4 524 914.4 C555 914.4 577 906 596 886L748.7 730.3 C766 712 783 704.9 805 704.9H867 C892 704.9 913 714 932 733L1029 829.6 L830.5 1032.6V852.1Z"/></svg>
       <span>SCR Creations</span>
     </div>
     <nav aria-label="Tools">
@@ -368,7 +372,12 @@ footer{display:grid;grid-template-columns:1fr auto 1fr}
 <dialog id="info" aria-labelledby="infoTitle">
   <header><h2 id="infoTitle">How it works</h2><button aria-label="Close" class="close icon" data-close><svg><use href="#close"/></svg></button></header>
   <div class="row"><svg><use href="#camera"/></svg><div><h3>Hold it still</h3><p>Keep the lens clear for a moment, then move the object slowly toward the camera until it fills nearly the entire view. Leave a small gap for light and hold still until you see the color. Move the object away before the next reading.</p>
-  <button id="flip" class="textlink" hidden>Switch camera</button></div></div>
+  <button id="flip" class="textlink" hidden>Switch camera</button>
+  <div id="rangeTools" hidden>
+    <p id="rangeMsg" role="status"></p>
+    <button id="setLimit" class="textlink" aria-describedby="rangeMsg">Set scan limit</button>
+    <button id="clearLimit" class="textlink" hidden>Reset limit</button>
+  </div></div></div>
   <div class="row"><svg><use href="#image"/></svg><div><h3>Sample a photo</h3><p>Drop an image onto the page, paste it, or press P. Choose a spot and save the color.</p>
   <button class="textlink" data-photo>Choose an image</button></div></div>
   <div class="row"><svg><use href="#copy"/></svg><div><h3>Keep your colors</h3><p>Tap a color code to copy it. Open Your colors to revisit or export your palette.</p></div></div>
@@ -504,6 +513,194 @@ const Color = (() => {
       outer.push([pixels[i],pixels[i+1],pixels[i+2]]);
     }
     return middle(outer);
+  }
+  // Compare a coarse view of the whole room, including the area outside
+  // the color sample. Keep the reference only in memory while the camera runs.
+  function scene(pixels){
+    const grid=new Uint8Array(16*16*3);
+    let high=0,low=0;
+    for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+      const i=(y*32+x)*8,j=(y*16+x)*3;
+      let peak=0,base=255;
+      for(let k=0;k<3;k++){
+        const v=(pixels[i+k]+pixels[i+4+k]+pixels[i+128+k]+pixels[i+132+k]+2)>>2;
+        grid[j+k]=v;
+        peak=Math.max(peak,v);
+        base=Math.min(base,v);
+      }
+      if(peak<14)low++;
+      if(base>249)high++;
+    }
+    return {grid,blank:low>=248 || high>=248};
+  }
+  function sceneMatch(a,b,maxShift=36){
+    // A laptop's exposure may shift when the white scan screen disappears.
+    // Compensate for modest common shifts, but never accept a blackout as clear.
+    const drift=a.rim.map((v,k)=>Math.max(-maxShift,Math.min(maxShift,v-b.rim[k])));
+    let room=0,center=0;
+    for(let n=0;n<256;n++){
+      const i=3*n,x=n%16,y=n>>4;
+      let worst=0;
+      for(let k=0;k<3;k++){
+        worst=Math.max(worst,Math.abs(a.grid[i+k]-b.grid[i+k]-drift[k]));
+      }
+      if(worst<=29){
+        room++;
+        if(x>=5 && x<11 && y>=5 && y<11)center++;
+      }
+    }
+    return {room:room/256,center:center/36};
+  }
+  // Estimate the width of a continuous surface through the sampling point.
+  // Crossing several parallel lines rejects narrow reflections on a bottle.
+  // Dimensions are fractions of the longer camera axis, independent of resolution.
+  function footprint(data,w,h,x,y,rgb){
+    const scale=Math.max(w,h);
+    const neutral=Math.max(...rgb)-Math.min(...rgb)<35;
+    const brightness=rgb[0]+2*rgb[1]+rgb[2];
+    function line(cx,cy,dx,dy){
+      // Bring a soft edge back to the middle of its transition. Otherwise
+      // defocus makes a bottle look smaller, especially on fixed-focus cameras.
+      function transition(sign,edge){
+        const room=dx?(sign>0?w-1-cx:cx):(sign>0?h-1-cy:cy);
+        const start=Math.max(0,edge-8),end=Math.min(room,edge+11);
+        if(end-start<10)return edge;
+        const step=sign*(dy*w+dx)*4,base=(cy*w+cx)*4;
+        const value=(d,k)=>data[base+step*d+k];
+        let contrast=0,channel=0,inner=0;
+        for(let k=0;k<3;k++){
+          const inside=(value(start,k)+value(start+1,k)+value(start+2,k))/3;
+          const outside=(value(end,k)+value(end-1,k)+value(end-2,k))/3;
+          if(Math.abs(outside-inside)>Math.abs(contrast)){
+            contrast=outside-inside;channel=k;inner=inside;
+          }
+        }
+        if(Math.abs(contrast)<40)return edge;
+        for(let d=start+1;d<=end;d++){
+          const part=(value(d,channel)-inner)/contrast;
+          if(part>=.5){
+            const prev=(value(d-1,channel)-inner)/contrast;
+            const mid=d-.5+(.5-prev)/Math.max(.001,part-prev);
+            return Math.abs(mid-edge)<=6?mid:edge;
+          }
+        }
+        return edge;
+      }
+      function ray(sign){
+        let misses=0;
+        for(let d=0;;d++){
+          const u=cx+sign*dx*d,v=cy+sign*dy*d;
+          if(u<0 || v<0 || u>=w || v>=h)return null;
+          const i=4*(v*w+u);
+          const r=data[i],g=data[i+1],b=data[i+2];
+          // Gray surfaces and the wall can have equal hue at very different brightness.
+          if((!neutral || Math.abs(r+2*g+b-brightness)<145) && resembles(r,g,b,rgb))misses=0;
+          else if(++misses===3)return transition(sign,Math.max(0,d-2));
+        }
+      }
+      const left=ray(-1),right=ray(1);
+      if(left===null && right===null)return {width:Infinity,bounded:false};
+      // If one edge is clipped, use a conservative centered estimate.
+      if(left===null || right===null)return {width:Math.max(0,2*(left??right)-1),bounded:false};
+      return {width:Math.max(0,left+right-1),bounded:true};
+    }
+    function axis(dx,dy){
+      const lines=[];
+      for(let j=-2;j<=2;j++)lines.push(line(x+dy*j*3,y+dx*j*3,dx,dy));
+      lines.sort((a,b)=>a.width-b.width);
+      return {width:lines[2].width/scale,bounded:lines.filter(l=>l.bounded).length>=3};
+    }
+    const horizontal=axis(1,0),vertical=axis(0,1);
+    const short=horizontal.width<=vertical.width?horizontal:vertical;
+    return {span:Math.min(1,short.width),bounded:short.bounded};
+  }
+  // Compare a strip of the current frame with the clear view along each axis.
+  // The strip covers much more of the camera than the center color sample.
+  // Reflections and printing within a silhouette are still foreground.
+  function strips(data,w,h){
+    function strip(horizontal){
+      const length=horizontal?w:h,cross=horizontal?h:w;
+      const band=new Uint8Array(length*11*3);
+      for(let j=0;j<11;j++){
+        const pos=Math.floor(cross*(.22+.056*j));
+        for(let n=0;n<length;n++){
+          const k=(j*length+n)*3;
+          const i=4*(horizontal?pos*w+n:n*w+pos);
+          const d=horizontal?w*4:4;
+          for(let c=0;c<3;c++){
+            band[k+c]=(data[i+c-d]+data[i+c]*2+data[i+c+d]+2)>>2;
+          }
+        }
+      }
+      return band;
+    }
+    return [strip(true),strip(false)];
+  }
+  function silhouette(shot,background,w,h,x,y){
+    const bands=shot.bands,reference=background.bands;
+    if(!reference || bands.some((b,i)=>b.length!==reference[i].length))return null;
+    const scale=Math.max(w,h);
+    // A tall bottle can cover both the top and bottom of the image.
+    // Use the four corners to estimate lighting changes for both axes.
+    const shifts=[[],[],[]];
+    for(const u of [0,1,14,15])for(const v of [0,1,14,15]){
+      const i=3*(v*16+u);
+      for(let c=0;c<3;c++)shifts[c].push(shot.grid[i+c]-background.grid[i+c]);
+    }
+    const drift=shifts.map(a=>Math.max(-42,Math.min(42,median(a))));
+    function axis(data,room,length,center){
+      const score=new Float32Array(length),votes=new Uint8Array(11);
+      let foreground=0;
+      for(let n=0;n<length;n++){
+        for(let j=0;j<11;j++){
+          const i=(j*length+n)*3;
+          votes[j]=Math.min(255,Math.max(
+            Math.abs(data[i]-room[i]-drift[0]),
+            Math.abs(data[i+1]-room[i+1]-drift[1]),
+            Math.abs(data[i+2]-room[i+2]-drift[2])));
+        }
+        // Require agreement from most lines. A stray finger on one side
+        // should not be counted as the entire width of the object.
+        score[n]=votes.sort()[4];
+        if(score[n]>=25)foreground++;
+      }
+      const full=foreground>length*.85;
+      function edge(sign){
+        let run=0,hits=0;
+        for(let d=0;d<length;d++){
+          const n=center+sign*d;
+          if(n<0 || n>=length)break;
+          if(score[n]>=25){hits++;run=0;}
+          else run++;
+          if(run<5)continue;
+          const end=d-4;
+          if(end<length*.065 || hits<end*.68)return null;
+          // Locate the middle of a defocused edge. Ignore a few pixels
+          // of disagreement between the subject and the clear room.
+          const levels=[];
+          for(let k=Math.max(0,end-12);k<end-3;k++)levels.push(score[center+sign*k]);
+          const threshold=Math.max(24,median(levels)*.50);
+          for(let k=end;k>Math.max(0,end-9);k--){
+            const a=score[center+sign*(k-1)],b=score[center+sign*k];
+            if(a>=threshold && b<threshold)return k-.5+(a-threshold)/(a-b);
+          }
+          return end;
+        }
+        return null;
+      }
+      const lo=edge(-1),hi=edge(1);
+      const width=lo!==null && hi!==null?(lo+hi-1)/scale:null;
+      return {width,full};
+    }
+    const horizontal=axis(bands[0],reference[0],w,x);
+    const vertical=axis(bands[1],reference[1],h,y);
+    // For an upright bottle use its two vertical sides. The horizontal
+    // edges of its label are inside the silhouette. Handle sideways, too.
+    if(horizontal.width && vertical.full)return horizontal.width;
+    if(vertical.width && horizontal.full)return vertical.width;
+    if(horizontal.full && vertical.full)return 1;
+    if(horizontal.width && vertical.width)return Math.min(horizontal.width,vertical.width);
+    return null;
   }
   function frameMap(pixels) {
     const tiles=new Uint8Array(COUNT*3);
@@ -666,26 +863,36 @@ const Color = (() => {
     const fill=similar/COUNT, occlusion=changed/COUNT;
     // A target can fill the middle while the outer part of the room stays visible.
     // Check the four parts of the center so a narrow streak cannot trigger a scan.
-    const soft=edges<.058+t*.005 && detail<7.5+t*.56;
+    const soft=edges<.082+t*.005 && detail<9+t*.56;
     const centered=middleHits>=24 && Math.min(...quadrants)>=3;
     const changedCore=centerChanged/48;
     const spread=Math.sqrt(Math.max(0,totalSquared/COUNT-(totalDelta/COUNT)**2));
     const illumination=!local && shift/COUNT<.12 && spread<13 &&
       centerDelta.every(d=>Math.abs(d-totalDelta/COUNT)<22);
     const tracked=!!shot.patch && coverage>=.65 && distance(shot.patch.rgb,rgb)<27+t;
-    const near=tracked || soft && centered && coverage>=.56 && changedCore>=.48 &&
-      occlusion>=.125 && Math.max(...rgb)>=12;
+    // A real outline around a changed center can be reliable even when
+    // the label is textured, provided the color sample itself is coherent.
+    const surface=shot.outlined && coverage>=.48 && changedCore>=.40 &&
+      occlusion>=.14 && middleHits>=10 && detail<15+t && edges<.18 && Math.max(...rgb)>=7;
+    const near=!shot.blank && shot.inRange!==false && (tracked || surface ||
+      soft && centered && coverage>=.56 && changedCore>=.42 &&
+      occlusion>=.105 && Math.max(...rgb)>=10);
     // Allow small shifts while the display brightens, but keep checking presence.
-    const present=tracked || middleHits>=19 && changedCore>=.38 && occlusion>=.095 &&
+    const present=tracked || surface || middleHits>=19 && changedCore>=.38 && occlusion>=.095 &&
       coverage>=.46 && detail<11+t*.56 && edges<.10+t*.005 && Math.max(...rgb)>=10;
     const textureLoss=background.detail>6 && detail<background.detail*.42;
     // A quick placement can happen entirely between two frames. Look for a
     // centered change or the disappearance of the previous background pattern.
     // A uniform wall changing exposure has neither of these spatial cues.
-    const placed=tracked || near && !illumination && (
+    const bounded=shot.inRange && (surface || changedCore>.45 && (shot.arrived ||
+      shot.bounded && (distance(centerDelta,drift)>27+t || sceneMatch(shot,background).center<.40)));
+    // A very close object can extend beyond both sides of the picture.
+    const covered=shot.inRange && changedCore>.82 && occlusion>.88 &&
+      fill>.84 && shift/COUNT>.76 && Math.max(...rgb)-Math.min(...rgb)>32;
+    const placed=tracked || near && (bounded || covered || !illumination && (
       changedCore>occlusion+.14 || (occlusion>.48 && (local || spread>14 || textureLoss))
-    );
-    return {near,present,placed,fill,occlusion,changedCore,learnable:outliers<2,illumination:illumination&&!tracked,shift:shift/COUNT,textureLoss,soft};
+    ));
+    return {near,present,placed,fill,occlusion,changedCore,learnable:outliers<2,illumination:illumination&&!tracked&&!bounded,shift:shift/COUNT,textureLoss,soft};
   }
   function steadyFootprint(a,b,rgb){
     let changed=0,area=0;
@@ -713,8 +920,12 @@ const Color = (() => {
       this.start=now;
       this.background=null;
       this.warmup=[];
+      this.retryUsed=false;
+      this.retrying=false;
+      this.previousRgb=null;
       this.calibration=null;
       this.locked=false;
+      this.clearFrames=[];
       this.clearSince=null;
       this.forgetMotion();
     }
@@ -727,14 +938,26 @@ const Color = (() => {
     forgetMotion(){
       this.candidate=null;
       this.approach=null;
+      this.edge=null;
       this.history=[];
     }
-    finish(){
+    finish(interrupted=false){
+      this.previousRgb=this.candidate?.rgb;
+      this.retrying=interrupted && !this.retryUsed;
+      this.retryStart=null;
       this.locked=true;
+      this.clearFrames=[];
       this.clearSince=null;
       this.forgetMotion();
     }
     observe(shot,now){
+      if(shot.blank){
+        this.clearFrames=[];
+        this.clearSince=null;
+        this.forgetMotion();
+        if(!this.background){this.start=now;this.warmup=[];}
+        return false;
+      }
       // Never treat a stationary first frame, including a brightly colored wall,
       // as an object. Let exposure settle before learning the unobstructed view.
       if(!this.background){
@@ -748,18 +971,63 @@ const Color = (() => {
       }
       const stats=inspect(shot,this.background);
       if(this.locked){
-        // Re-arm only after the lens is clear, even if the held object changes hue.
-        const clear=stats.illumination || !stats.present && (stats.changedCore<.28 ||
-          stats.occlusion<.08 || (!stats.soft && stats.fill<.40));
-        if(!clear)this.clearSince=null;
-        else if(this.clearSince===null)this.clearSince=now;
-        else if(now-this.clearSince>=285){
-          this.locked=false;
-          this.learn([shot]);
-          this.forgetMotion();
-          this.history.push(shot);
+        // Wait for the *original* clear scene. A withdrawal, a hand crossing
+        // the lens or the camera adjusting its exposure must not become a
+        // temporary background that starts another scan when it disappears.
+        const match=sceneMatch(shot,this.background);
+        const sameTarget=this.previousRgb && sameUnderLight(shot.rgb,this.previousRgb);
+        // A momentary gap in the feed used to lock out the first reading.
+        // Permit one fresh attempt with the original object still in place.
+        if(this.retrying && sameTarget && stats.near && stats.placed && !stats.illumination){
+          if(this.retryStart===null)this.retryStart=now;
+          if(now-this.retryStart>=330){
+            this.locked=false;
+            this.retryUsed=true;
+            this.retrying=false;
+            this.clearFrames=[];
+            this.clearSince=null;
+            this.forgetMotion();
+          }
+          return false;
+        }
+        this.retryStart=null;
+        const original=match.room>=.72 && match.center>=.64 &&
+          !(shot.inRange && stats.present && stats.changedCore>.48 && !stats.illumination);
+        // A person may move behind the bottle or the screen may illuminate
+        // the room differently after capture. Require a longer stable interval
+        // and visible room detail before accepting either as the clear view.
+        const distant=!shot.inRange && match.room>=.70 && shot.span<=.38 &&
+          (!sameTarget || match.room>.82 && distance(shot.rgb,this.previousRgb)>58);
+        const lit=sceneMatch(shot,this.background,100);
+        const relit=!shot.outlined && lit.room>=.83 && lit.center>=.75 &&
+          Math.max(...shot.rim)>36 && (stats.illumination && stats.learnable ||
+            shot.detail>=Math.max(.65,this.background.detail*.42) && !sameTarget);
+        const clear=original || distant || relit;
+        const first=this.clearFrames[0];
+        if(!clear || first && (distance(first.rgb,shot.rgb)>22+this.tolerance ||
+            distance(first.rim,shot.rim)>22 || sceneMatch(shot,first).room<.88)){
+          this.clearFrames=[];
+          this.clearSince=null;
+        }
+        if(clear){
+          if(this.clearSince===null)this.clearSince=now;
+          this.clearFrames.push(shot);
+          if(this.clearFrames.length>=10 && now-this.clearSince>=(original?900:1650)){
+            this.learn(this.clearFrames);
+            this.locked=false;
+            this.retrying=false;
+            this.retryUsed=false;
+            this.previousRgb=null;
+            this.clearFrames=[];
+            this.clearSince=null;
+            this.forgetMotion();
+            this.history.push(shot);
+          }
         }
         return false;
+      }
+      if(shot.bounded && shot.span>.26 && stats.changedCore>.45 && shot.coverage>.58){
+        this.edge={rgb:shot.rgb,time:now};
       }
       // Compare over several frames so a slow approach still produces clear
       // growth. Sideways movement generally loses as many tiles as it gains.
@@ -795,7 +1063,7 @@ const Color = (() => {
       }
       if(stats.illumination && !this.approach){
         // Update only when the scene moves together, never during an approach.
-        if(stats.learnable)this.learn([this.background,shot]);
+        if(stats.learnable && sceneMatch(shot,this.background).room>=.84)this.learn([this.background,shot]);
         this.candidate=null;
         return false;
       }
@@ -809,16 +1077,17 @@ const Color = (() => {
       const c=this.candidate;
       if(!stats.near || !(entering || stats.placed)){
         // A single soft-focus or shaky frame should not discard a stable hold.
-        if(!c || !stats.present || now-c.last>200)this.candidate=null;
+        if(!c || !stats.present || shot.span<c.span*.94 || now-c.last>170)this.candidate=null;
         return false;
       }
       const patchHeld=c?.patch && shot.patch &&
         Math.hypot(shot.patch.x-c.patch.x,shot.patch.y-c.patch.y)<.075 &&
         Math.abs(shot.patch.area-c.patch.area)<Math.max(.04,c.patch.area*.28);
       const stable=c && now-c.last<300 && distance(c.rgb,shot.rgb)<=30+this.tolerance &&
+        Math.abs(c.span-shot.span)<=Math.max(.03,c.span*.10) &&
         (c.patch && shot.patch ? patchHeld : entering || steadyFootprint(c.tiles,shot.tiles,c.rgb));
       if(!stable){
-        this.candidate={rgb:shot.rgb,tiles:shot.tiles,patch:shot.patch,since:now,last:now,frames:1};
+        this.candidate={rgb:shot.rgb,tiles:shot.tiles,span:shot.span,patch:shot.patch,since:now,last:now,frames:1};
         return false;
       }
       c.last=now;
@@ -832,18 +1101,22 @@ const Color = (() => {
       const stats=inspect(shot,this.background);
       if(!stats.near || stats.illumination)return false;
       const steady=this.history.slice(-4).every(frame=>
+        frame.inRange && !frame.blank && Math.abs(frame.span-shot.span)<.05 &&
         distance(frame.rgb,shot.rgb)<26+this.tolerance &&
         steadyFootprint(frame.tiles,shot.tiles,shot.rgb));
       if(!steady)return false;
-      this.candidate={rgb:shot.rgb,tiles:shot.tiles,since:now,last:now,frames:1};
+      this.candidate={rgb:shot.rgb,tiles:shot.tiles,span:shot.span,since:now,last:now,frames:1};
       return true;
     }
     stillClose(shot){
       if(!shot || !this.candidate || !this.background || this.locked)return false;
-      return inspect(shot,this.background).present && sameUnderLight(shot.rgb,this.candidate.rgb);
+      if(shot.blank || !shot.inRange || !shot.outlined && shot.span<this.candidate.span*.81)return false;
+      const target=this.candidate.rgb;
+      if(Math.max(...shot.rgb)<Math.max(...target)*.45)return false;
+      return inspect(shot,this.background).present && sameUnderLight(shot.rgb,target);
     }
   }
-  return {clamp,format,middle,luminance,distance,border,findPatch,inspect,sample,frameMap,Detector};
+  return {clamp,format,middle,luminance,distance,border,findPatch,inspect,sample,frameMap,scene,sceneMatch,footprint,strips,silhouette,Detector};
 })();
 
 
@@ -880,6 +1153,9 @@ video.setAttribute('aria-hidden','true');
 // Keep an inline playback surface mounted behind the opaque color field.
 video.style.cssText='position:absolute;left:50%;top:50%;width:2px;height:2px;z-index:-6;pointer-events:none';
 $('main').append(video);
+const rangeCanvas=document.createElement('canvas');
+rangeCanvas.width=rangeCanvas.height=224;
+const rangeCtx=rangeCanvas.getContext('2d',{willReadFrequently:true});
 const cameraCanvas = document.createElement('canvas');
 cameraCanvas.width=128;
 cameraCanvas.height=72;
@@ -1053,6 +1329,7 @@ function render(){
   $('main').toggleAttribute('data-tappable',!pending);
   $('pause').hidden=!isLive && !isDemo;
   setText('pause',isDemo?'Exit demo':'Pause');
+  if($('info').open)limitUI();
   $('flip').hidden=!isLive || cameras.length<2;
   $('hint').hidden=true;
   if(pending)prompt.textContent='Allow camera access to begin';
@@ -1080,6 +1357,7 @@ function closeMenu(){
 }
 function displayDialog(id){
   closeMenu();
+  if(id==='info')limitUI();
   if(!$(id).open) $(id).showModal();
 }
 function message(title,description){
@@ -1185,6 +1463,7 @@ function stopStream(){
   resetFeed();
   if(stream) stream.getTracks().forEach(t=>{t.onended=null;t.stop()});
   video.pause();video.srcObject=null;stream=null;
+  rangeCtx.clearRect(0,0,rangeCanvas.width,rangeCanvas.height);
   camCtx.clearRect(0,0,cameraCanvas.width,cameraCanvas.height);
   detector.reset(performance.now());
 }
@@ -1299,22 +1578,93 @@ function takeSample(){
     throw error;
   }
 }
+// Apparent size is a proxy for distance. The default is tuned for an upright
+// bottle on a laptop webcam. A personal reference accounts for its lens,
+// framing and bottle size without saving images or any measured color.
+// Model a round bottle (30 mm radius) with its nearest surface 50 mm
+// from a camera with a 75 degree horizontal field of view.
+const defaultLimit=Math.tan(Math.asin(30/(30+50)))/Math.tan(75*Math.PI/360);
+let scanLimit=null, settingLimit=false, limitRequest=0;
+const limitKey=()=>'scr-scan-limit-v1-'+(deviceId||facing);
+function loadLimit(){
+  scanLimit=null;
+  try{
+    const n=Number(localStorage.getItem(limitKey()));
+    if(n>=.105 && n<1)scanLimit=n;
+  }catch{}
+}
+function limitUI(message){
+  $('rangeTools').hidden=!stream;
+  $('setLimit').disabled=settingLimit;
+  $('clearLimit').hidden=scanLimit===null;
+  $('clearLimit').disabled=settingLimit;
+  $('rangeMsg').textContent=message || (scanLimit===null?
+    'To fine-tune the range, center the object at the farthest point you want to scan, then select Set scan limit.':
+    'Your scan limit is set. For best results, use a similar object at the same angle.');
+}
+$('info').addEventListener('close',()=>{limitRequest++;settingLimit=false;});
+$('clearLimit').onclick=()=>{
+  scanLimit=null;
+  detector.forgetMotion();
+  try{localStorage.removeItem(limitKey());}catch{}
+  limitUI('Default scan range restored.');
+};
+$('setLimit').onclick=async()=>{
+  if(!stream || scanning || settingLimit)return;
+  if(!detector.background)return limitUI('Close this panel and let the camera see the room for a moment. Then try again.');
+  const token=seq,request=++limitRequest,frames=[];
+  settingLimit=true;
+  limitUI('Hold the object still…');
+  try{
+    for(let i=0;i<10;i++){
+      await sleep(80);
+      if(token!==seq || request!==limitRequest || !$('info').open || !stream)return;
+      const s=takeSample();
+      if(!s || s.blank || !freshFrame(s) || !s.bounded || s.span<.105 || s.span>=1 ||
+         s.coverage<.56 || Color.sceneMatch(s,detector.background).center>.70)continue;
+      frames.push(s);
+    }
+    if(frames.length<7)return limitUI('Center a solid color with both side edges in view. Hold still and try again.');
+    const spans=frames.map(s=>s.span).sort((a,b)=>a-b);
+    const size=spans[spans.length>>1],color=Color.middle(frames.map(s=>s.rgb));
+    if(frames.filter(s=>Math.abs(s.span-size)<=Math.max(.012,size*.04) && Color.distance(s.rgb,color)<28).length<7){
+      return limitUI('The object moved. Hold it steady and try again.');
+    }
+    scanLimit=size;
+    detector.forgetMotion();
+    let saved=true;
+    try{localStorage.setItem(limitKey(),String(scanLimit));}catch{saved=false;}
+    limitUI((saved?'Scan limit saved.':'Scan limit set for this session.')+' Use a similar object at the same angle.');
+  }finally{
+    if(request===limitRequest){
+      settingLimit=false;
+      limitUI(token===seq?$('rangeMsg').textContent:'');
+    }
+  }
+};
 function readPixels(){
   const {videoWidth:w,videoHeight:h}=video;
   // Track approach in the center and use a smaller spot for the actual reading.
   // This is an angular size estimate. The physical range depends on the lens and target.
-  const side=Math.min(w,h)*.44, d=side*.15;
+  const side=Math.min(w,h)*.32, d=side*.14;
   camCtx.drawImage(video,(w-side)/2,(h-side)/2,side,side,0,0,96,72);
   camCtx.drawImage(video,(w-d)/2,(h-d)/2,d,d,96,0,32,32);
   camCtx.drawImage(video,0,0,w,h,96,32,32,32);
   const pixels=camCtx.getImageData(0,0,96,72).data;
+  const room=camCtx.getImageData(96,32,32,32).data;
   const shot={
-    rim:Color.border(camCtx.getImageData(96,32,32,32).data),
+    rim:Color.border(room),...Color.scene(room),
     ...Color.frameMap(pixels),
     ...Color.sample(camCtx.getImageData(96,0,32,32).data,32,detector.tolerance)
   };
+  const scale=rangeCanvas.width/Math.max(w,h);
+  const rw=Math.max(1,Math.round(w*scale)),rh=Math.max(1,Math.round(h*scale));
+  rangeCtx.drawImage(video,0,0,rw,rh);
+  const wide=rangeCtx.getImageData(0,0,rw,rh).data;
+  shot.bands=Color.strips(wide,rw,rh);
   const bg=detector.background;
-  if(bg){
+  if(bg && !shot.blank){
+    let dx=0,dy=0;
     const patch=Color.findPatch(shot,bg,pixels);
     if(patch && Color.inspect(shot,bg).near && Color.distance(patch.rgb,shot.rgb)<20){
       // Keep the full-resolution central sample on a stable, centered object.
@@ -1326,7 +1676,42 @@ function readPixels(){
       const picked=Color.sample(camCtx.getImageData(96,0,32,32).data,32,detector.tolerance);
       if(picked.coverage>=.65 && Color.distance(picked.rgb,patch.rgb)<27+detector.tolerance){
         Object.assign(shot,picked,{patch});
+        dx=patch.x*side;
+        dy=patch.y*side;
       }
+    }
+    const px=Math.floor(rw/2+dx*scale),py=Math.floor(rh/2+dy*scale);
+    Object.assign(shot,Color.footprint(wide,rw,rh,px,py,shot.rgb));
+    const outline=Color.silhouette(shot,bg,rw,rh,px,py);
+    if(outline===1){
+      // At very close range both sides can leave the frame. Preserve a
+      // previous approach or require a distinct change across the whole view.
+      const entered=detector.edge && performance.now()-detector.edge.time<3200 &&
+        Color.distance(shot.rgb,detector.edge.rgb)<56;
+      const filled=shot.coverage>.57 && Color.distance(shot.rgb,bg.rgb)>55 &&
+        Math.max(...shot.rgb)-Math.min(...shot.rgb)>32 && Color.sceneMatch(shot,bg,100).room<.38;
+      if(entered || filled){
+        shot.span=1;
+        shot.bounded=false;
+        shot.arrived=true;
+      }
+    }else if(outline!==null){
+      // Prefer the color edge when it already agrees with the silhouette.
+      if(!shot.bounded || Math.abs(outline-shot.span)>.025)shot.span=outline;
+      shot.outlined=true;
+      shot.bounded=true;
+    }
+    // Allow a single analysis pixel of rounding on a measured edge.
+    const limit=(scanLimit??defaultLimit)-1/rangeCanvas.width;
+    shot.inRange=shot.span>=limit;
+    // A full-frame neutral fade with no approaching edge is indistinguishable
+    // from a laptop webcam closing its exposure. Never save it on its own.
+    const neutral=Math.max(...shot.rgb)-Math.min(...shot.rgb)<29;
+    if(neutral && shot.span===1 && Color.distance(shot.rgb,shot.rim)<32){
+      const approach=detector.edge;
+      if(!approach || performance.now()-approach.time>3200 ||
+         Color.distance(shot.rgb,approach.rgb)>56)shot.inRange=false;
+      else shot.arrived=true;
     }
   }
   return shot;
@@ -1398,6 +1783,7 @@ async function camera(){
     const settings=track.getSettings?.() || {};
     deviceId=settings.deviceId || null;
     facing=settings.facingMode || facing;
+    loadLimit();
     track.onended=()=>{
       if(seq!==token)return;
       cameraNotice('Camera disconnected','Reconnect your camera, then tap to resume.');
@@ -1478,9 +1864,9 @@ async function scan(source,initialShot){
   clickSound();
   const cancelRead=()=>{
     resetScan();
-    detector.forgetMotion();
+    detector.finish(true);
     render();
-    toast('Bring the object close and hold still',1500);
+    toast('Move the object away and try again',1500);
   };
   if(source!=='photo'){
     prompt.textContent='Hold still';
